@@ -20,22 +20,24 @@ In this wiki; we shall demonstrate this using the default guard "**admin**" but 
 
 To get started, verify that your `App\Admin` model implements the `Illuminate\Contracts\Auth\MustVerifyEmail` contract:
 
-    <?php
+```php
+<?php
 
-    namespace App;
+namespace App;
 
-    use App\Notifications\Admin\Auth\ResetPassword;
-    use App\Notifications\Admin\Auth\VerifyEmail;
-    use Illuminate\Contracts\Auth\MustVerifyEmail;
-    use Illuminate\Notifications\Notifiable;
-    use Illuminate\Foundation\Auth\User as Authenticatable;
+use App\Notifications\Admin\Auth\ResetPassword;
+use App\Notifications\Admin\Auth\VerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-    class Admin extends Authenticatable implements MustVerifyEmail
-    {
-        use Notifiable;
+class Admin extends Authenticatable implements MustVerifyEmail
+{
+    use Notifiable;
 
-        // ...
-    }
+    // ...
+}
+```
 
 <a name="verification-database"></a>
 ## Database Considerations
@@ -44,20 +46,27 @@ To get started, verify that your `App\Admin` model implements the `Illuminate\Co
 
 Next, your `admin` table must contain an `email_verified_at` column to store the date and time that the email address was verified. By default, the `admins` table migration included with this package already includes this column. So, all you need to do is run your database migrations:
 
-    php artisan migrate
+```php
+php artisan migrate
+```
 
 <a name="verification-routing"></a>
 ## Routing
 
 This package includes the `Admin\Auth\VerificationController` class that contains the necessary logic to send verification links and verify emails. To use the necessary routes for this controller, just un-comment them in `routes/admin.php`:
 
-```diff
--    // Route::get('email/resend', 'Auth\VerificationController@resend')->name('admin.verification.resend');
--    // Route::get('email/verify', 'Auth\VerificationController@show')->name('admin.verification.notice');
--    // Route::get('email/verify/{id}', 'Auth\VerificationController@verify')->name('admin.verification.verify');
-+    Route::get('email/resend', 'Auth\VerificationController@resend')->name('admin.verification.resend');
-+    Route::get('email/verify', 'Auth\VerificationController@show')->name('admin.verification.notice');
-+    Route::get('email/verify/{id}', 'Auth\VerificationController@verify')->name('admin.verification.verify');
+```php
+<?php
+
+Route::group(['namespace' => 'Admin'], function() {
+
+    // ...
+
+    Route::get('email/resend', 'Auth\VerificationController@resend')->name('admin.verification.resend');
+    Route::get('email/verify', 'Auth\VerificationController@show')->name('admin.verification.notice');
+    Route::get('email/verify/{id}', 'Auth\VerificationController@verify')->name('admin.verification.verify');
+
+});
 ```
 
 <a name="protecting-routes"></a>
@@ -67,14 +76,18 @@ This package includes the `Admin\Auth\VerificationController` class that contain
 
 Register this middleware in your application's HTTP kernel.
 
-    protected $routeMiddleware = [
-        // ...
-        'admin.verified' => \App\Http\Middleware\EnsureAdminEmailIsVerified::class,
-    ],
+```php
+protected $routeMiddleware = [
+    // ...
+    'admin.verified' => \App\Http\Middleware\EnsureAdminEmailIsVerified::class,
+],
+```
 
 You will also need to do is attach the middleware to a route definition:
 
-    Route::get('/', 'HomeController@index')->middleware('admin.verified')->name('admin.dashboard');
+```php
+Route::get('/', 'HomeController@index')->middleware('admin.verified')->name('admin.dashboard');
+```
 
 <a name="verification-views"></a>
 ## Views
@@ -86,4 +99,6 @@ This package will generate all of the necessary email verification views when th
 
 After an email address is verified, the admin will automatically be redirected to `/admin`. You can customize the post verification redirect location by defining a `redirectTo` method or property on the `VerificationController`:
 
-    protected $redirectTo = '/admin';
+```php
+protected $redirectTo = '/admin';
+```
