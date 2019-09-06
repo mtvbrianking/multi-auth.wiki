@@ -5,7 +5,7 @@
 - [Views](#verification-views)
 - [After Verifying Emails](#after-verifying-emails)
 
-_This wiki is base off Laravel 5.7 documentation on [email verification](https://laravel.com/docs/5.7/verification)_
+_This wiki is base off Laravel 6.0 documentation on [email verification](https://laravel.com/docs/master/verification)_
 
 <a name="introduction"></a>
 ## Introduction
@@ -62,9 +62,9 @@ Route::group(['namespace' => 'Admin'], function() {
 
     // ...
 
-    Route::get('email/resend', 'Auth\VerificationController@resend')->name('admin.verification.resend');
+    Route::post('email/resend', 'Auth\VerificationController@resend')->name('admin.verification.resend');
     Route::get('email/verify', 'Auth\VerificationController@show')->name('admin.verification.notice');
-    Route::get('email/verify/{id}', 'Auth\VerificationController@verify')->name('admin.verification.verify');
+    Route::get('email/verify/{id}/{hash}', 'Auth\VerificationController@verify')->name('admin.verification.verify');
 
 });
 ```
