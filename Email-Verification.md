@@ -10,7 +10,7 @@ _This wiki is base off Laravel 6.0 documentation on [email verification](https:/
 <a name="introduction"></a>
 ## Introduction
 
-Many web applications require users to verify their email addresses before using the application. Rather than forcing you to re-implement this on each application, Laravel 5.7 provides convenient methods for sending and verifying email verification requests.
+Many web applications require users to verify their email addresses before using the application. Rather than forcing you to re-implement this on each application, Laravel provides convenient methods for sending and verifying email verification requests.
 
 And we've ported the same function to our multi authentication [package](https://github.com/mtvbrianking/multi-auth)
 
