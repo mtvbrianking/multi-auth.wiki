@@ -46,7 +46,7 @@ class Admin extends Authenticatable implements MustVerifyEmail
 
 Next, your `admin` table must contain an `email_verified_at` column to store the date and time that the email address was verified. By default, the `admins` table migration included with this package already includes this column. So, all you need to do is run your database migrations:
 
-```php
+```bash
 php artisan migrate
 ```
 
@@ -56,23 +56,18 @@ php artisan migrate
 This package includes the `Admin\Auth\VerificationController` class that contains the necessary logic to send verification links and verify emails. To use the necessary routes for this controller, just un-comment them in `routes/admin.php`:
 
 ```php
-<?php
-
 Route::group(['namespace' => 'Admin'], function() {
-
     // ...
-
     Route::post('email/resend', 'Auth\VerificationController@resend')->name('admin.verification.resend');
     Route::get('email/verify', 'Auth\VerificationController@show')->name('admin.verification.notice');
     Route::get('email/verify/{id}/{hash}', 'Auth\VerificationController@verify')->name('admin.verification.verify');
-
 });
 ```
 
 <a name="protecting-routes"></a>
 ### Protecting Routes
 
-[Route middleware](https://laravel.com/docs/5.7/middleware) can be used to only allow verified admins to access a given route. This package ships with a `verified` middleware, which is defined at `App\Auth\Middleware\EnsureAdminEmailIsVerified`. 
+[Route middleware](https://laravel.com/docs/5.7/middleware) can be used to only allow verified admins to access a given route. This package ships with the `admin.verified` middleware, which is defined at `App\Auth\Middleware\EnsureAdminEmailIsVerified`. 
 
 Register this middleware in your application's HTTP kernel.
 
